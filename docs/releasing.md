@@ -43,7 +43,7 @@ published key until a new one is published (see *Rotation*).
 ```sh
 npm version patch        # bump package.json + lockfile first: installers take the version from it
 npm run dist:mac        # universal app, signed, dmg + zip + latest-mac.yml in .build/
-npm run dist:win        # Windows installer, if this release has one
+npm run dist:win        # Windows installer — required: release.js refuses to publish without it
 ```
 
 `dist:mac` checks the identity, builds universal, writes `latest-mac.yml` from the
@@ -76,11 +76,12 @@ Then it writes `SHA256SUMS` (dmg, zip, exe, `latest.yml`, `latest-mac.yml`), sig
 it with `.signing/release-key`, uploads to a **draft** release, compares the remote
 asset sizes with the local files, and only then publishes the draft. An already
 published tag is refused — a new version gets a new tag, never replaced assets.
-A Windows feed left in `.build` by an earlier version is skipped instead of
-uploaded, so a macOS-only release cannot advertise an installer it does not
-contain.
+The Windows installer and a `latest.yml` that names this version are
+**required**: a missing or stale one stops the release. (They used to be
+optional and were skipped silently, which is how 1.0.13–1.0.38 went out
+macOS-only.) A release that leaves Windows out on purpose needs `--mac-only`.
 
-Useful flags: `--version <x>` (default: `package.json`) and `--notes <file>`
+Useful flags: `--mac-only`, `--version <x>` (default: `package.json`) and `--notes <file>`
 (default: `.build/notes-<version>.md`).
 
 ## 4. What a user checks

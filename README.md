@@ -35,6 +35,54 @@ retina display.
 Both are attached to the Releases page. The macOS app is a universal binary —
 one download runs natively on Apple Silicon and on Intel.
 
+**About Windows:** from 1.0.13 to 1.0.38 the releases shipped for macOS only, and
+the Windows installer stayed at 1.0.12. **1.0.39 brings Windows back** with every
+change since then, and from now on a release cannot be published without the
+Windows installer. The Windows build is made on a Mac and has not yet been through
+the checklist in `docs/windows-smoke.md` on a real PC, so please
+[report anything that misbehaves](https://github.com/HybridRCG/PopBar/issues).
+A Windows 1.0.12 install should pick up 1.0.39 by itself, because 1.0.39 is the
+first release since 1.0.12 that publishes a Windows update file (`latest.yml`). If
+it doesn't, download the installer once and run it over the old version.
+
+## What's new since 1.0.12
+
+- **1.0.39:** Windows is back in every release (see above). The README now lists
+  everything below, and [what works where](#macos-and-windows).
+- **1.0.38:** a single click outside the shelf puts it away.
+- **1.0.37:** clicking anywhere outside the shelf (another app, the desktop,
+  another screen) closes it.
+- **1.0.36:** the shelf opens on the screen you shook or Shift-dragged on, and
+  remembers a position on each screen.
+- **1.0.35:** drop a file onto a shelf row to stack them. The row lights up with
+  *Drop to stack*.
+- **1.0.34:** Shift-drag opens the shelf from Path Finder, ForkLift, Commander
+  One, QSpace, Marta, Nimble Commander, Transmit and Cyberduck too.
+- **1.0.32–1.0.33:** Shift-drag fixed. Stacks you make yourself: *Stack With…*,
+  *Stack All Loose Files*, *Take Out of the Stack*.
+- **1.0.31:** Instant Actions tiles, *Hold Shift while dragging* to open the
+  shelf, and *Recent Shelves* (the last ten cleared shelves).
+- **1.0.30:** shake sensitivity is a 1–10 slider.
+- **1.0.29:** the shelf takes only what you drop, never a leftover from an
+  earlier drag.
+- **1.0.24:** Normal shake sensitivity needs a deliberate shake again.
+- **1.0.23:** stacks for files dropped together, a shelf shortcut
+  (Control+Alt+S), and removing a row once it has been dragged out.
+- **1.0.22:** right-click menu on shelf rows: Open, Quick Look, Share, Resize
+  Image, Extract Text, Compress to ZIP.
+- **1.0.19–1.0.21:** the **drop shelf** arrives. Shake the pointer, use the menu,
+  or drop on the menu-bar icon.
+- **1.0.17–1.0.18:** a *Record…* button for shortcuts, and a Settings window that
+  scrolls properly near the top.
+- **1.0.15–1.0.16:** **Control+Alt+P** brings the bar back after it was
+  dismissed, even when the selection is gone.
+- **1.0.14:** a Help card in Settings and *PopBar Help…* in the menu.
+- **1.0.13:** typing puts the bar away. Updates are checked against the
+  installed app's signature before they install.
+
+Full notes for each version are on the
+[Releases page](https://github.com/HybridRCG/PopBar/releases).
+
 ## Updates
 
 Installed copies update themselves from GitHub Releases through
@@ -147,6 +195,27 @@ from 1, a firm shake, to 10, a small wiggle, with Normal at 5.
 
 This is the one place PopBar borrows from [Dropover](https://dropoverapp.com/)'s
 idea of a temporary shelf; the bar itself is still for the selection you have.
+
+## macOS and Windows
+
+Most of PopBar works the same on both. Where they differ:
+
+| Feature | macOS | Windows |
+|---|---|---|
+| Selection bar, built-in actions, history, settings | yes | yes |
+| Speak | `say` | SAPI |
+| New Note (Apple Notes) | yes | — |
+| Extensions and imported PopClip extensions | yes | — (shell scripts, not loaded) |
+| Typing puts the bar away | yes | — |
+| Control+Alt+P brings the bar back | yes | — |
+| Drop shelf: shake, Shift-drag, shortcut, stacks, Recent Shelves | yes | yes |
+| Shelf: Move…, ZIP, Resize, Copy Path, drag rows out | yes | yes |
+| Shelf: Share, Quick Look, Text from an image | yes | — |
+| Screenshot lands on the shelf | yes | — |
+| Shift-drag from other file managers | Finder, Path Finder, ForkLift and others | any app (mouse hook) |
+| Permission needed | Accessibility | none |
+
+On Windows, *Reveal in Finder* opens File Explorer instead.
 
 ## How it decides to appear
 
@@ -432,8 +501,7 @@ bash scripts/signing-setup.sh   # once per machine: import and trust "PopBar Sig
 node scripts/sign-mac.js --check
 
 npm version patch               # bump package.json + lockfile
-npm run dist:mac                # signed universal app, dmg, zip, latest-mac.yml
-npm run dist:win                # Windows installer
+npm run dist:all                # dist:mac (dmg, zip, latest-mac.yml) then dist:win (exe, latest.yml)
 
 npm run release:verify          # prove the artifacts (publishes nothing)
 npm run release                 # draft upload, size check, then publish
@@ -441,6 +509,11 @@ npm run release                 # draft upload, size check, then publish
 
 Both installers carry the version from `package.json`, so bump it before
 building or the artifacts and the app disagree.
+
+**The Windows installer is required.** `release.js` stops if
+`PopBar-Setup-<version>.exe` or a `latest.yml` naming this version is missing.
+It used to skip them silently, which is how 1.0.13 to 1.0.38 shipped macOS-only.
+To leave Windows out on purpose, pass `--mac-only`.
 
 `release:verify` mounts the dmg and unpacks the zip and refuses to continue
 unless the recorded requirement is exactly `identifier "com.popbar.app"`, the

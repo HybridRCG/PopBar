@@ -48,6 +48,10 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.42:** PopBar checks for updates every six hours while it runs, not
+  only at launch, so a copy left in the tray picks up a new release the same day.
+  On Windows an old "no update file" result no longer switches automatic checks
+  off for good.
 - **1.0.41:** screenshots, Greenshot/ShareX style, on Windows and macOS. Capture
   an area (or click a window), a window, or the whole screen from a shortcut, the
   camera buttons on the shelf, or *Take Screenshot* in the menu. The capture opens
@@ -99,8 +103,9 @@ Full notes for each version are on the
 
 Installed copies update themselves from GitHub Releases through
 `electron-updater` (that is why a build without `latest.yml` / `latest-mac.yml`
-can never update). Ten seconds after launch PopBar checks quietly, downloads a
-newer version in the background, and notifies once it is ready. The version line
+can never update). Ten seconds after launch, and every six hours after that,
+PopBar checks quietly, downloads a newer version in the background (about
+120 MB on Windows, so it can take a few minutes), and notifies once it is ready. The version line
 in the menu turns into the state of that check — *Checking…*, *Downloading… 42%*,
 *Restart to Update to 1.0.3* — and clicking it restarts into the new version. An
 update that was downloaded also installs when you quit normally. **A check that

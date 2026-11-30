@@ -48,6 +48,14 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.41:** screenshots, Greenshot/ShareX style, on Windows and macOS. Capture
+  an area (or click a window), a window, or the whole screen from a shortcut, the
+  camera buttons on the shelf, or *Take Screenshot* in the menu. The capture opens
+  in an editor with arrows, boxes, ellipses, lines, pen, highlighter, text,
+  numbered steps, pixelate and crop; *Done* puts it on the shelf and the
+  clipboard. *Settings → Screenshots* has a recordable shortcut for each mode
+  (Print Screen works on its own). Any image on the shelf can be marked up with
+  *Actions → Annotate…*.
 - **1.0.40:** fixes the Windows helper, which failed on every start in 1.0.39
   with "PopBar helper keeps failing". The helper's code is now compiled on every
   Windows build, so this kind of failure stops the build instead of shipping.
@@ -152,7 +160,8 @@ are moving until you are ready to put it somewhere. It opens five ways:
   text and the shelf opens under the pointer.
 - **A shortcut** — Control+Alt+S by default; press it again to put the shelf away.
 - **Drop files on the menu-bar icon**, or choose *Drop Shelf…* in its menu.
-- **Take a screenshot** (macOS) — a new capture lands on the shelf by itself.
+- **Take a screenshot** — a new capture lands on the shelf by itself (see
+  [Screenshots](#screenshots)).
 
 What it does with what you drop:
 
@@ -200,6 +209,34 @@ from 1, a firm shake, to 10, a small wiggle, with Normal at 5.
 This is the one place PopBar borrows from [Dropover](https://dropoverapp.com/)'s
 idea of a temporary shelf; the bar itself is still for the selection you have.
 
+## Screenshots
+
+PopBar takes screenshots the way Greenshot and ShareX do, on Windows and macOS,
+and puts the result on the drop shelf.
+
+- **Three captures.** *Area*: drag over part of the screen, or click a window
+  to take just that window, or press Enter for the whole screen. *Window*: the
+  window in front. *Whole screen*: the screen the pointer is on.
+- **Three ways to start one.** A shortcut for each (Control+Alt+4 area,
+  Control+Alt+5 window, Control+Alt+3 whole screen by default; set them, or
+  Print Screen on its own, under *Settings → Screenshots* with *Record…*). The
+  three camera buttons at the top of the shelf. *Take Screenshot* in the
+  menu-bar / tray menu.
+- **On Windows** the screen freezes, dimmed, with a crosshair, a magnifier and
+  the size of the selection; the window under the pointer is outlined. Esc or a
+  right-click cancels. **On macOS** PopBar uses the system's own capture
+  (`screencapture`); macOS asks once for Screen Recording permission.
+- **The editor** opens on each capture: select/move (V), arrow (A), rectangle
+  (R), ellipse (E), line (L), pen (P), highlighter (H), text (T), numbered steps
+  (N), pixelate to hide something (B) and crop (C), in eight colours and four
+  widths, with undo and redo. *Copy*, *Save…*, *Discard*, or *Done* (Ctrl+Enter)
+  to put it on the shelf and the clipboard. Closing the window keeps the capture.
+- **Annotate anything on the shelf.** Right-click an image → *Actions →
+  Annotate…*. The marked-up copy is saved next to your screenshots as
+  "… (annotated).png" and added to the shelf; the original is never changed.
+- Screenshots are saved in *Pictures › PopBar Screenshots*. Settings can skip
+  the editor or the clipboard.
+
 ## macOS and Windows
 
 Most of PopBar works the same on both. Where they differ:
@@ -215,7 +252,9 @@ Most of PopBar works the same on both. Where they differ:
 | Drop shelf: shake, Shift-drag, shortcut, stacks, Recent Shelves | yes | yes |
 | Shelf: Move…, ZIP, Resize, Copy Path, drag rows out | yes | yes |
 | Shelf: Share, Quick Look, Text from an image | yes | — |
-| Screenshot lands on the shelf | yes | — |
+| Screenshots: area, window, whole screen, shortcuts, shelf buttons | yes (system capture) | yes (PopBar's own picker) |
+| Screenshot editor and *Annotate…* | yes | yes |
+| A screenshot taken with the system's own tool lands on the shelf | yes | — |
 | Shift-drag from other file managers | Finder, Path Finder, ForkLift and others | any app (mouse hook) |
 | Permission needed | Accessibility | none |
 
@@ -333,6 +372,9 @@ one.
   1–10 slider for how hard that shake has to be; hiding it by itself after a set
   number of seconds; taking a row off once it has been dragged out; opening it
   with Shift while dragging; and showing the Instant Actions tiles.
+- **Screenshots** — a shortcut for area, window and whole-screen capture, each
+  with *Record…* (Print Screen is allowed on its own); whether a capture opens
+  in the editor first; whether it is copied to the clipboard.
 - **Extensions** — import a PopClip extension, open the folder, reload.
 - **Help** — the short version of this README, in the window: when the bar appears
   and what dismisses it, what each button does, your own actions, the history,

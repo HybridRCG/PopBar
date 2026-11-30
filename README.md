@@ -36,9 +36,10 @@ Both are attached to the Releases page. The macOS app is a universal binary —
 one download runs natively on Apple Silicon and on Intel.
 
 **About Windows:** from 1.0.13 to 1.0.38 the releases shipped for macOS only, and
-the Windows installer stayed at 1.0.12. **1.0.39 brings Windows back** with every
-change since then, and from now on a release cannot be published without the
-Windows installer. The Windows build is made on a Mac and has not yet been through
+the Windows installer stayed at 1.0.12. 1.0.39 brought Windows back, but its
+selection helper did not start ("PopBar helper keeps failing"). **Use 1.0.40 or
+later on Windows.** From now on a release cannot be published without the
+Windows installer, and the Windows build stops if the helper does not compile. The Windows build is made on a Mac and has not yet been through
 the checklist in `docs/windows-smoke.md` on a real PC, so please
 [report anything that misbehaves](https://github.com/HybridRCG/PopBar/issues).
 A Windows 1.0.12 install should pick up 1.0.39 by itself, because 1.0.39 is the
@@ -47,6 +48,9 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.40:** fixes the Windows helper, which failed on every start in 1.0.39
+  with "PopBar helper keeps failing". The helper's code is now compiled on every
+  Windows build, so this kind of failure stops the build instead of shipping.
 - **1.0.39:** Windows is back in every release (see above). The README now lists
   everything below, and [what works where](#macos-and-windows).
 - **1.0.38:** a single click outside the shelf puts it away.
@@ -502,6 +506,7 @@ node scripts/sign-mac.js --check
 
 npm version patch               # bump package.json + lockfile
 npm run dist:all                # dist:mac (dmg, zip, latest-mac.yml) then dist:win (exe, latest.yml)
+                                # dist:win compiles the Windows helper's C# first (needs the .NET SDK)
 
 npm run release:verify          # prove the artifacts (publishes nothing)
 npm run release                 # draft upload, size check, then publish

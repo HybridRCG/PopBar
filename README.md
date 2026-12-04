@@ -48,6 +48,11 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.44:** PopBar Zip outside the shelf. In Finder, right-click a ZIP and
+  choose *Open With → PopBar*; on Windows, right-click it in Explorer and choose
+  *Unzip with PopBar Zip* (under *Show more options* on Windows 11). Either one
+  opens the PopBar Zip window. Double-clicking a ZIP still opens it the way it
+  did before.
 - **1.0.43:** **PopBar Zip.** A ZIP on the drop shelf gets an *Unzip…* button
   and right-click *Unzip Here*, *Unzip To…* and *PopBar Zip…*. The PopBar Zip
   window lists what is inside so you can tick only the parts you want, and pick
@@ -205,7 +210,9 @@ What it does with what you drop:
   *PopBar Zip…*. Settings decide the defaults: leave the ZIP as it is or move it
   to the Trash afterwards (only when all of it was unzipped), open the folder it
   went to, and put what came out on the shelf. Nothing is overwritten, and
-  password-protected ZIPs are handed to the system.
+  password-protected ZIPs are handed to the system. It works on ZIPs that are
+  not on the shelf too: *Open With → PopBar* in Finder, or *Unzip with PopBar
+  Zip* in Explorer's right-click menu.
 - **Instant Actions** — drop on a tile instead of on the shelf and it happens
   straight away: *Share*, *Move…*, *ZIP*, *Resize 50%*, *Text* (read the words
   out of an image) and *Copy Path*. The tiles fill the empty shelf and float
@@ -270,6 +277,7 @@ Most of PopBar works the same on both. Where they differ:
 | Control+Alt+P brings the bar back | yes | — |
 | Drop shelf: shake, Shift-drag, shortcut, stacks, Recent Shelves | yes | yes |
 | PopBar Zip: unzip all or part of a ZIP from the shelf | yes | yes |
+| PopBar Zip from Finder / Explorer (Open With, right-click) | yes | yes |
 | Shelf: Move…, ZIP, Resize, Copy Path, drag rows out | yes | yes |
 | Shelf: Share, Quick Look, Text from an image | yes | — |
 | Screenshots: area, window, whole screen, shortcuts, shelf buttons | yes (system capture) | yes (PopBar's own picker) |

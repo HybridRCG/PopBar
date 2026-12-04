@@ -48,6 +48,9 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.46:** The shelf's footer was cut off when all nine drop tiles showed.
+  The tiles are a little more compact and the drop area gives way, so the
+  footer always fits.
 - **1.0.45:** Three new Instant Action tiles, so the grid is full. *Unzip…*:
   drop a ZIP on it and the PopBar Zip window opens, without the ZIP going on the
   shelf. *Copy To…*: copies the files to a folder you pick and leaves the

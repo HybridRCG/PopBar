@@ -48,6 +48,12 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.43:** **PopBar Zip.** A ZIP on the drop shelf gets an *Unzip…* button
+  and right-click *Unzip Here*, *Unzip To…* and *PopBar Zip…*. The PopBar Zip
+  window lists what is inside so you can tick only the parts you want, and pick
+  where they go. *Settings → Drop shelf → PopBar Zip* sets whether the ZIP is
+  kept or moved to the Trash afterwards, whether the folder opens, and whether
+  what came out goes on the shelf.
 - **1.0.42:** PopBar checks for updates every six hours while it runs, not
   only at launch, so a copy left in the tray picks up a new release the same day.
   On Windows an old "no update file" result no longer switches automatic checks
@@ -192,6 +198,14 @@ What it does with what you drop:
 - **Right-click a row** for that item alone: Open, Quick Look, Reveal in Finder,
   Share (Mail, Messages, AirDrop and the rest of the share sheet), Resize Image,
   Extract Text from an image, Compress to ZIP, Cut, Copy, or Remove.
+- **PopBar Zip** — put a ZIP on the shelf and an *Unzip…* button appears. It
+  shows what is inside with a tick box on every file and folder, so you can take
+  out only part of it, and asks where to put it: next to the ZIP, Downloads,
+  Desktop or any folder. Right-click a ZIP for *Unzip Here*, *Unzip To…* or
+  *PopBar Zip…*. Settings decide the defaults: leave the ZIP as it is or move it
+  to the Trash afterwards (only when all of it was unzipped), open the folder it
+  went to, and put what came out on the shelf. Nothing is overwritten, and
+  password-protected ZIPs are handed to the system.
 - **Instant Actions** — drop on a tile instead of on the shelf and it happens
   straight away: *Share*, *Move…*, *ZIP*, *Resize 50%*, *Text* (read the words
   out of an image) and *Copy Path*. The tiles fill the empty shelf and float
@@ -255,6 +269,7 @@ Most of PopBar works the same on both. Where they differ:
 | Typing puts the bar away | yes | — |
 | Control+Alt+P brings the bar back | yes | — |
 | Drop shelf: shake, Shift-drag, shortcut, stacks, Recent Shelves | yes | yes |
+| PopBar Zip: unzip all or part of a ZIP from the shelf | yes | yes |
 | Shelf: Move…, ZIP, Resize, Copy Path, drag rows out | yes | yes |
 | Shelf: Share, Quick Look, Text from an image | yes | — |
 | Screenshots: area, window, whole screen, shortcuts, shelf buttons | yes (system capture) | yes (PopBar's own picker) |

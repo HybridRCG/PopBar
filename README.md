@@ -48,6 +48,11 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.45:** Three new Instant Action tiles, so the grid is full. *Unzip…*:
+  drop a ZIP on it and the PopBar Zip window opens, without the ZIP going on the
+  shelf. *Copy To…*: copies the files to a folder you pick and leaves the
+  originals where they are. *Trash* (*Recycle* on Windows): sends the files to
+  the Trash, where Put Back can still restore them.
 - **1.0.44:** PopBar Zip outside the shelf. In Finder, right-click a ZIP and
   choose *Open With → PopBar*; on Windows, right-click it in Explorer and choose
   *Unzip with PopBar Zip* (under *Show more options* on Windows 11). Either one
@@ -214,8 +219,9 @@ What it does with what you drop:
   not on the shelf too: *Open With → PopBar* in Finder, or *Unzip with PopBar
   Zip* in Explorer's right-click menu.
 - **Instant Actions** — drop on a tile instead of on the shelf and it happens
-  straight away: *Share*, *Move…*, *ZIP*, *Resize 50%*, *Text* (read the words
-  out of an image) and *Copy Path*. The tiles fill the empty shelf and float
+  straight away: *Share*, *Move…*, *Copy To…*, *ZIP*, *Unzip…* (opens PopBar
+  Zip), *Resize 50%*, *Text* (read the words out of an image), *Copy Path* and
+  *Trash*. The tiles fill the empty shelf and float
   over a full one while you drag.
 - **✕ removes a row**, and *Clear shelf* empties it. Something you remove stays
   removed — it does not come back with the next click or drag.

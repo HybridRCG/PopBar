@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-04T09:20:12.227Z",
-  "version": "1.0.44",
-  "release": "https://github.com/HybridRCG/PopBar/releases/tag/v1.0.44",
+  "generated": "2026-12-04T09:28:05.430Z",
+  "version": "1.0.45",
+  "release": "https://github.com/HybridRCG/PopBar/releases/tag/v1.0.45",
   "assets": {
     "mac": {
-      "name": "PopBar-1.0.44-universal.dmg",
-      "url": "https://github.com/HybridRCG/PopBar/releases/download/v1.0.44/PopBar-1.0.44-universal.dmg",
-      "size": 232284295,
-      "sha256": "d05c37327e0ad4fda06c571bdff77abfcd3a3000e5722bd8ebad65b5433f1fad"
+      "name": "PopBar-1.0.45-universal.dmg",
+      "url": "https://github.com/HybridRCG/PopBar/releases/download/v1.0.45/PopBar-1.0.45-universal.dmg",
+      "size": 232280381,
+      "sha256": "245769759815422d52c9047bce49f613d853e41e30fb413830464e4b96d6e6cc"
     },
     "win": {
-      "name": "PopBar-Setup-1.0.44.exe",
-      "url": "https://github.com/HybridRCG/PopBar/releases/download/v1.0.44/PopBar-Setup-1.0.44.exe",
-      "size": 120979651,
-      "sha256": "d002e142bed42fd6b0e2b27348c67b3551bfc0349f8a0c0af55a3d23733e8030"
+      "name": "PopBar-Setup-1.0.45.exe",
+      "url": "https://github.com/HybridRCG/PopBar/releases/download/v1.0.45/PopBar-Setup-1.0.45.exe",
+      "size": 120980666,
+      "sha256": "779ef3c2edb26356a6f6e8efd36e7320a81f3523cc632470197ebb0076028802"
     }
   }
 }

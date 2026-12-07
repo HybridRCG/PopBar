@@ -48,6 +48,12 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **2026.12.01:** PopBar versions are now dates: **year.month.release**.
+  2026.12.01 is the first release of December 2026, the next is 2026.12.02,
+  and January starts again at 2027.01.01. Updates from 1.0.x arrive as usual.
+  Includes the one-click shelf lock from 1.0.48.
+- **1.0.48:** Every shelf row now has its own lock button beside the ✕.
+  Click it to lock, click again to unlock — no right-click needed.
 - **1.0.47:** **Lock a shelf item.** Right-click a row or a stack → *Lock*
   and a lock icon takes the place of its ✕. A locked item stays on the shelf
   after you drag it out, so you can drop the same file into one place after
@@ -214,8 +220,8 @@ What it does with what you drop:
   instead). *ZIP…* makes one archive. *Reveal* shows the files in the Finder.
   *Copy* puts every path and snippet on the clipboard, and *Paste* adds what the
   clipboard holds.
-- **Lock an item you reuse:** right-click a row or a stack → *Lock*. A lock
-  icon replaces its ✕, and the item stays on the shelf after you drag it out,
+- **Lock an item you reuse:** click the padlock on a row or a stack (or
+  right-click → *Lock*). The padlock turns blue and closed, and the item stays on the shelf after you drag it out,
   through *Clear*, and across restarts — handy for a signature, a logo or a
   template you drop again and again. Click the lock to unlock it.
 - **Right-click a row** for that item alone: Open, Quick Look, Reveal in Finder,

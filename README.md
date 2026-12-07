@@ -48,6 +48,12 @@ it doesn't, download the installer once and run it over the old version.
 
 ## What's new since 1.0.12
 
+- **1.0.47:** **Lock a shelf item.** Right-click a row or a stack → *Lock*
+  and a lock icon takes the place of its ✕. A locked item stays on the shelf
+  after you drag it out, so you can drop the same file into one place after
+  another. *Clear* and *Cut* leave it alone, *Move…* takes the row along to the
+  file's new folder, and it is still there after PopBar restarts. Click the lock
+  (or right-click → *Unlock*) to let it go again.
 - **1.0.46:** The shelf's footer was cut off when all nine drop tiles showed.
   The tiles are a little more compact and the drop area gives way, so the
   footer always fits.
@@ -208,9 +214,13 @@ What it does with what you drop:
   instead). *ZIP…* makes one archive. *Reveal* shows the files in the Finder.
   *Copy* puts every path and snippet on the clipboard, and *Paste* adds what the
   clipboard holds.
+- **Lock an item you reuse:** right-click a row or a stack → *Lock*. A lock
+  icon replaces its ✕, and the item stays on the shelf after you drag it out,
+  through *Clear*, and across restarts — handy for a signature, a logo or a
+  template you drop again and again. Click the lock to unlock it.
 - **Right-click a row** for that item alone: Open, Quick Look, Reveal in Finder,
   Share (Mail, Messages, AirDrop and the rest of the share sheet), Resize Image,
-  Extract Text from an image, Compress to ZIP, Cut, Copy, or Remove.
+  Extract Text from an image, Compress to ZIP, Lock, Cut, Copy, or Remove.
 - **PopBar Zip** — put a ZIP on the shelf and an *Unzip…* button appears. It
   shows what is inside with a tick box on every file and folder, so you can take
   out only part of it, and asks where to put it: next to the ZIP, Downloads,
